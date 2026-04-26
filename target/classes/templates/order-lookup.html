@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tra cuu don hang | BookNest</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+
+<main class="container section">
+    <div class="lookup-layout">
+        <section class="form-card">
+            <p class="eyebrow">Khach hang</p>
+            <h1>Tra cuu don hang</h1>
+            <p class="muted">Nhap ma don va so dien thoai de xem nhanh trang thai va thong tin giao hang.</p>
+
+            <form th:action="@{/order-lookup}" th:object="${orderLookupForm}" method="post">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+
+                <label>
+                    <span>Ma don hang</span>
+                    <input type="number" min="1" th:field="*{orderId}">
+                    <small class="field-error" th:if="${#fields.hasErrors('orderId')}" th:errors="*{orderId}"></small>
+                </label>
+
+                <label>
+                    <span>So dien thoai</span>
+                    <input type="text" th:field="*{phone}">
+                    <small class="field-error" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></small>
+                </label>
+
+                <button type="submit">Tra cuu</button>
+            </form>
+        </section>
+
+        <section class="summary-card" th:if="${lookupOrder != null}">
+            <p class="eyebrow">Ket qua</p>
+            <h2 th:text="|Don hang #${lookupOrder.id}|">Order</h2>
+            <p th:text="|Khach hang: ${lookupOrder.customerName}|"></p>
+            <p th:text="|So dien thoai: ${lookupOrder.phone}|"></p>
+            <p th:text="|Dia chi: ${lookupOrder.address}|"></p>
+            <p>
+                Trang thai:
+                <span class="status-badge" th:classappend="| status-${#strings.toLowerCase(lookupOrder.status)}|" th:text="${lookupOrder.status}">PENDING</span>
+            </p>
+            <p th:text="|Dat luc: ${#temporals.format(lookupOrder.createdAt, 'dd/MM/yyyy HH:mm')}|"></p>
+
+            <div class="summary-line" th:each="item : ${lookupOrder.items}">
+                <span th:text="|${item.bookTitle} x${item.quantity}|">Item</span>
+                <strong th:text="|${#numbers.formatDecimal(item.unitPrice.multiply(T(java.math.BigDecimal).valueOf(item.quantity)), 0, 'COMMA', 0, 'POINT')} VND|">0</strong>
+            </div>
+            <hr>
+            <p class="order-total">
+                Tong cong:
+                <strong th:text="|${#numbers.formatDecimal(lookupOrder.totalAmount, 0, 'COMMA', 0, 'POINT')} VND|">0</strong>
+            </p>
+        </section>
+    </div>
+</main>
+</body>
+</html>

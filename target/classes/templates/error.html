@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loi | BookNest</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+
+<main class="container section">
+    <div class="error-card">
+        <p class="eyebrow">Co van de xay ra</p>
+        <h1 th:text="|${status} - ${error}|">400</h1>
+        <p th:text="${message}">Message</p>
+        <a class="primary-link" th:href="@{/}">Ve trang chu</a>
+    </div>
+</main>
+</body>
+</html>

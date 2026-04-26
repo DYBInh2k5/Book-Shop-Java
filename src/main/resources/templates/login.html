@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dang nhap | BookNest</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+
+<main class="container section">
+    <div class="auth-card">
+        <p class="eyebrow">Tai khoan</p>
+        <h1>Dang nhap</h1>
+        <p class="muted">Admin mac dinh: <strong>admin</strong> / <strong>admin123</strong></p>
+
+        <div class="alert error" th:if="${param.error}">
+            Sai ten dang nhap hoac mat khau.
+        </div>
+        <div class="alert success" th:if="${param.logout}">
+            Ban da dang xuat.
+        </div>
+
+        <form class="form-card" method="post" th:action="@{/login}">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+            <label>
+                <span>Username</span>
+                <input type="text" name="username">
+            </label>
+            <label>
+                <span>Password</span>
+                <input type="password" name="password">
+            </label>
+            <button type="submit">Dang nhap</button>
+        </form>
+        <p class="muted">Chua co tai khoan? <a class="text-link" th:href="@{/register}">Dang ky khach hang</a></p>
+    </div>
+</main>
+</body>
+</html>

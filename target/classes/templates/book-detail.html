@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${book.title} + ' | BookNest'">Chi tiet sach</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+
+<main class="container section">
+    <div class="detail-layout">
+        <div class="detail-cover-wrap">
+            <img class="detail-cover" th:src="${book.imageUrl}" th:alt="${book.title}">
+        </div>
+
+        <div class="detail-content">
+            <p class="eyebrow" th:text="${book.category}">Category</p>
+            <h1 th:text="${book.title}">Book title</h1>
+            <p class="muted detail-author" th:text="${book.author}">Author</p>
+            <p class="detail-description" th:text="${book.description}">Description</p>
+
+            <div class="detail-meta">
+                <div class="stat">
+                    <span class="stat-label">Gia</span>
+                    <strong th:text="|${#numbers.formatDecimal(book.price, 0, 'COMMA', 0, 'POINT')} VND|">0</strong>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Ton kho</span>
+                    <strong th:text="${book.stock}">0</strong>
+                </div>
+            </div>
+
+            <form class="detail-form" th:action="@{/cart/add/{id}(id=${book.id})}" method="post">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <input class="qty-input" type="number" name="quantity" min="1" th:max="${book.stock}" value="1">
+                <button type="submit" th:disabled="${book.stock == 0}">Them vao gio hang</button>
+            </form>
+
+            <div class="related-card" th:if="${relatedBook != null}">
+                <p class="eyebrow">Goi y cung danh muc</p>
+                <div class="related-body">
+                    <img class="related-thumb" th:src="${relatedBook.imageUrl}" th:alt="${relatedBook.title}">
+                    <div>
+                        <a class="related-title" th:href="@{/books/{id}(id=${relatedBook.id})}" th:text="${relatedBook.title}">Related</a>
+                        <p class="muted" th:text="${relatedBook.author}">Author</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

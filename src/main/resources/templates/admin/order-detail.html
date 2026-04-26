@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="|Don hang #${order.id} | BookNest|">Chi tiet don</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+
+<main class="container section">
+    <div class="section-head">
+        <div>
+            <p class="eyebrow">Admin dashboard</p>
+            <h1 th:text="|Chi tiet don #${order.id}|">Order</h1>
+        </div>
+        <a th:href="@{/admin/orders}">Quay lai</a>
+    </div>
+
+    <div class="checkout-layout">
+        <section class="summary-card">
+            <h2>Thong tin khach hang</h2>
+            <p th:text="|Ten: ${order.customerName}|"></p>
+            <p th:text="|So dien thoai: ${order.phone}|"></p>
+            <p th:text="|Dia chi: ${order.address}|"></p>
+            <p>
+                Trang thai:
+                <span class="status-badge" th:classappend="| status-${#strings.toLowerCase(order.status)}|" th:text="${order.status}">PENDING</span>
+            </p>
+            <p th:text="|Thoi gian dat: ${#temporals.format(order.createdAt, 'dd/MM/yyyy HH:mm')}|"></p>
+            <p class="order-total">
+                Tong tien:
+                <strong th:text="|${#numbers.formatDecimal(order.totalAmount, 0, 'COMMA', 0, 'POINT')} VND|">0</strong>
+            </p>
+
+            <form class="inline-form status-form" th:action="@{/admin/orders/{id}/status(id=${order.id})}" method="post">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <select class="select-input" name="status">
+                    <option th:each="status : ${statuses}" th:value="${status}" th:text="${status}" th:selected="${status == order.status}"></option>
+                </select>
+                <button type="submit">Cap nhat</button>
+            </form>
+        </section>
+
+        <section class="summary-card">
+            <h2>San pham</h2>
+            <div class="summary-line" th:each="item : ${order.items}">
+                <span th:text="|${item.bookTitle} x${item.quantity}|">Item</span>
+                <strong th:text="|${#numbers.formatDecimal(item.unitPrice.multiply(T(java.math.BigDecimal).valueOf(item.quantity)), 0, 'COMMA', 0, 'POINT')} VND|">0</strong>
+            </div>
+        </section>
+    </div>
+</main>
+</body>
+</html>

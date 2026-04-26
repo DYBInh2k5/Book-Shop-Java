@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quan ly don hang | BookNest</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+
+<main class="container section">
+    <div class="section-head">
+        <div>
+            <p class="eyebrow">Admin dashboard</p>
+            <h1>Danh sach don hang</h1>
+        </div>
+        <a th:href="@{/admin/books}">Quan ly sach</a>
+    </div>
+
+    <div class="table-card">
+        <table>
+            <thead>
+            <tr>
+                <th>Ma don</th>
+                <th>Khach hang</th>
+                <th>Trang thai</th>
+                <th>So dien thoai</th>
+                <th>Tong tien</th>
+                <th>Thoi gian</th>
+                <th>Chi tiet</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="order : ${orders}">
+                <td th:text="${order.id}">1</td>
+                <td th:text="${order.customerName}">Customer</td>
+                <td>
+                    <span class="status-badge" th:classappend="| status-${#strings.toLowerCase(order.status)}|" th:text="${order.status}">PENDING</span>
+                </td>
+                <td th:text="${order.phone}">Phone</td>
+                <td th:text="|${#numbers.formatDecimal(order.totalAmount, 0, 'COMMA', 0, 'POINT')} VND|">0</td>
+                <td th:text="${#temporals.format(order.createdAt, 'dd/MM/yyyy HH:mm')}">Date</td>
+                <td><a th:href="@{/admin/orders/{id}(id=${order.id})}">Xem</a></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

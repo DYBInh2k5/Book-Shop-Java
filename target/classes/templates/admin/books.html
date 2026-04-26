@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quan ly sach | BookNest</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+
+<main class="container section">
+    <div class="section-head">
+        <div>
+            <p class="eyebrow">Admin dashboard</p>
+            <h1>Quan ly kho sach</h1>
+        </div>
+        <a class="primary-link" th:href="@{/admin/books/new}">Them sach moi</a>
+    </div>
+
+    <div class="table-card">
+        <table>
+            <thead>
+            <tr>
+                <th>Anh</th>
+                <th>Tieu de</th>
+                <th>Tac gia</th>
+                <th>Danh muc</th>
+                <th>Gia</th>
+                <th>Ton kho</th>
+                <th>Hanh dong</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="book : ${books}">
+                <td><img class="admin-thumb" th:src="${book.imageUrl}" th:alt="${book.title}"></td>
+                <td th:text="${book.title}">Title</td>
+                <td th:text="${book.author}">Author</td>
+                <td th:text="${book.category}">Category</td>
+                <td th:text="|${#numbers.formatDecimal(book.price, 0, 'COMMA', 0, 'POINT')} VND|">0</td>
+                <td th:text="${book.stock}">0</td>
+                <td class="actions">
+                    <a th:href="@{/admin/books/{id}/edit(id=${book.id})}">Sua</a>
+                    <form th:action="@{/admin/books/{id}/delete(id=${book.id})}" method="post">
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                        <button class="danger-link" type="submit">Xoa</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

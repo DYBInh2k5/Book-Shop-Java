@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${pageTitle} + ' | BookNest'">Book form</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+
+<main class="container section">
+    <div class="section-head">
+        <div>
+            <p class="eyebrow">Admin dashboard</p>
+            <h1 th:text="${pageTitle}">Form</h1>
+        </div>
+        <a th:href="@{/admin/books}">Quay lai</a>
+    </div>
+
+    <form class="form-card wide-form"
+          th:object="${bookForm}"
+          th:attr="action=${formAction}"
+          method="post"
+          enctype="multipart/form-data">
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+
+        <label>
+            <span>Ten sach</span>
+            <input type="text" th:field="*{title}">
+            <small class="field-error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></small>
+        </label>
+
+        <label>
+            <span>Tac gia</span>
+            <input type="text" th:field="*{author}">
+            <small class="field-error" th:if="${#fields.hasErrors('author')}" th:errors="*{author}"></small>
+        </label>
+
+        <label>
+            <span>Danh muc</span>
+            <input type="text" th:field="*{category}">
+            <small class="field-error" th:if="${#fields.hasErrors('category')}" th:errors="*{category}"></small>
+        </label>
+
+        <label>
+            <span>URL anh bia</span>
+            <input type="url" th:field="*{imageUrl}" placeholder="https://...">
+            <small class="field-error" th:if="${#fields.hasErrors('imageUrl')}" th:errors="*{imageUrl}"></small>
+        </label>
+
+        <label>
+            <span>Hoac upload anh bia</span>
+            <input type="file" name="coverImage" accept=".jpg,.jpeg,.png,.webp">
+        </label>
+
+        <div th:if="${bookForm.imageUrl != null and bookForm.imageUrl != ''}">
+            <img class="admin-thumb large-thumb" th:src="${bookForm.imageUrl}" alt="Preview">
+        </div>
+
+        <label>
+            <span>Gia</span>
+            <input type="number" min="0" step="1000" th:field="*{price}">
+            <small class="field-error" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></small>
+        </label>
+
+        <label>
+            <span>Ton kho</span>
+            <input type="number" min="0" th:field="*{stock}">
+            <small class="field-error" th:if="${#fields.hasErrors('stock')}" th:errors="*{stock}"></small>
+        </label>
+
+        <label>
+            <span>Mo ta</span>
+            <textarea rows="5" th:field="*{description}"></textarea>
+            <small class="field-error" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></small>
+        </label>
+
+        <button type="submit">Luu sach</button>
+    </form>
+</main>
+</body>
+</html>

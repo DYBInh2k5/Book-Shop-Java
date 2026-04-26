@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin dashboard | BookNest</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+
+<main class="container section">
+    <div class="section-head">
+        <div>
+            <p class="eyebrow">Admin dashboard</p>
+            <h1>Tong quan he thong</h1>
+        </div>
+        <div class="dashboard-links">
+            <a class="primary-link" th:href="@{/admin/books}">Quan ly sach</a>
+            <a class="primary-link secondary-link" th:href="@{/admin/orders}">Quan ly don</a>
+        </div>
+    </div>
+
+    <section class="stats-grid">
+        <article class="stat-card">
+            <span class="stat-label">Dau sach</span>
+            <strong th:text="${stats.bookCount()}">0</strong>
+        </article>
+        <article class="stat-card">
+            <span class="stat-label">Tong ton kho</span>
+            <strong th:text="${stats.totalStock()}">0</strong>
+        </article>
+        <article class="stat-card">
+            <span class="stat-label">Tong don hang</span>
+            <strong th:text="${stats.orderCount()}">0</strong>
+        </article>
+        <article class="stat-card">
+            <span class="stat-label">Don hom nay</span>
+            <strong th:text="${stats.todayOrderCount()}">0</strong>
+        </article>
+        <article class="stat-card span-2">
+            <span class="stat-label">Doanh thu tich luy</span>
+            <strong th:text="|${#numbers.formatDecimal(stats.totalRevenue(), 0, 'COMMA', 0, 'POINT')} VND|">0</strong>
+        </article>
+    </section>
+
+    <section class="table-card">
+        <div class="table-head">
+            <h2>5 don hang gan nhat</h2>
+            <a th:href="@{/admin/orders}">Xem tat ca</a>
+        </div>
+        <table>
+            <thead>
+            <tr>
+                <th>Ma don</th>
+                <th>Khach hang</th>
+                <th>Tong tien</th>
+                <th>Thoi gian</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="order : ${recentOrders}">
+                <td th:text="${order.id}">1</td>
+                <td th:text="${order.customerName}">Customer</td>
+                <td th:text="|${#numbers.formatDecimal(order.totalAmount, 0, 'COMMA', 0, 'POINT')} VND|">0</td>
+                <td th:text="${#temporals.format(order.createdAt, 'dd/MM/yyyy HH:mm')}">Date</td>
+                <td><a th:href="@{/admin/orders/{id}(id=${order.id})}">Chi tiet</a></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(recentOrders)}">
+                <td colspan="5">Chua co don hang nao.</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+</body>
+</html>

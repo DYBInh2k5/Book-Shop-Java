@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dat hang thanh cong | BookNest</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+
+<main class="container section">
+    <div class="success-card">
+        <p class="eyebrow">Dat hang thanh cong</p>
+        <h1 th:text="|Don hang #${order.id}|">Order</h1>
+        <p th:text="|Khach hang: ${order.customerName}|"></p>
+        <p th:text="|So dien thoai: ${order.phone}|"></p>
+        <p th:text="|Dia chi: ${order.address}|"></p>
+        <p>
+            Trang thai:
+            <span class="status-badge" th:classappend="| status-${#strings.toLowerCase(order.status)}|" th:text="${order.status}">PENDING</span>
+        </p>
+        <p th:text="|Thoi gian: ${#temporals.format(order.createdAt, 'dd/MM/yyyy HH:mm')}|"></p>
+
+        <div class="order-lines">
+            <div class="summary-line" th:each="item : ${order.items}">
+                <span th:text="|${item.bookTitle} x${item.quantity}|">Item</span>
+                <strong th:text="|${#numbers.formatDecimal(item.unitPrice.multiply(T(java.math.BigDecimal).valueOf(item.quantity)), 0, 'COMMA', 0, 'POINT')} VND|">0</strong>
+            </div>
+        </div>
+
+        <p class="order-total">
+            Tong thanh toan:
+            <strong th:text="|${#numbers.formatDecimal(order.totalAmount, 0, 'COMMA', 0, 'POINT')} VND|">0</strong>
+        </p>
+
+        <a class="primary-link" th:href="@{/}">Tiep tuc mua sach</a>
+    </div>
+</main>
+</body>
+</html>

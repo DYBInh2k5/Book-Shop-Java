@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanh toan | BookNest</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+
+<main class="container section">
+    <h1>Thong tin giao hang</h1>
+    <p class="muted" sec:authorize="hasRole('CUSTOMER')">Thong tin da duoc dien san tu tai khoan cua ban. Ban van co the chinh sua truoc khi dat hang.</p>
+
+    <div class="empty-state" th:if="${cart.isEmpty()}">
+        <p>Gio hang dang trong, khong the thanh toan.</p>
+        <a class="primary-link" th:href="@{/}">Quay lai cua hang</a>
+    </div>
+
+    <div class="checkout-layout" th:if="${not cart.isEmpty()}">
+        <form class="form-card" th:action="@{/checkout}" th:object="${checkoutForm}" method="post">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+
+            <label>
+                <span>Ten khach hang</span>
+                <input type="text" th:field="*{customerName}">
+                <small class="field-error" th:if="${#fields.hasErrors('customerName')}" th:errors="*{customerName}"></small>
+            </label>
+
+            <label>
+                <span>So dien thoai</span>
+                <input type="text" th:field="*{phone}">
+                <small class="field-error" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></small>
+            </label>
+
+            <label>
+                <span>Dia chi</span>
+                <textarea rows="4" th:field="*{address}"></textarea>
+                <small class="field-error" th:if="${#fields.hasErrors('address')}" th:errors="*{address}"></small>
+            </label>
+
+            <button type="submit">Dat hang</button>
+        </form>
+
+        <aside class="summary-card">
+            <h2>San pham</h2>
+            <div class="summary-line" th:each="line : ${cart.items()}">
+                <span th:text="|${line.book().title} x${line.quantity()}|">Item</span>
+                <strong th:text="|${#numbers.formatDecimal(line.subtotal(), 0, 'COMMA', 0, 'POINT')} VND|">0</strong>
+            </div>
+            <hr>
+            <div class="summary-line total">
+                <span>Tong cong</span>
+                <strong th:text="|${#numbers.formatDecimal(cart.total(), 0, 'COMMA', 0, 'POINT')} VND|">0</strong>
+            </div>
+        </aside>
+    </div>
+</main>
+</body>
+</html>

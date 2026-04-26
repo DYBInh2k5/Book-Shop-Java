@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tai khoan | BookNest</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+
+<main class="container section">
+    <div class="checkout-layout">
+        <section class="summary-card">
+            <p class="eyebrow">Ho so</p>
+            <h1 th:text="${profile.fullName()}">Full name</h1>
+            <p th:text="|Username: ${profile.username()}|"></p>
+            <p th:text="|So dien thoai: ${profile.phone()}|"></p>
+            <p th:text="|Dia chi: ${profile.address()}|"></p>
+        </section>
+        <section class="summary-card">
+            <p class="eyebrow">Cap nhat</p>
+            <h2>Thong tin tai khoan</h2>
+            <form class="form-card" th:action="@{/account/profile}" th:object="${accountUpdateForm}" method="post">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <label>
+                    <span>Ho ten</span>
+                    <input type="text" th:field="*{fullName}">
+                    <small class="field-error" th:errors="*{fullName}"></small>
+                </label>
+                <label>
+                    <span>So dien thoai</span>
+                    <input type="text" th:field="*{phone}">
+                    <small class="field-error" th:errors="*{phone}"></small>
+                </label>
+                <label>
+                    <span>Dia chi</span>
+                    <textarea rows="4" th:field="*{address}"></textarea>
+                    <small class="field-error" th:errors="*{address}"></small>
+                </label>
+                <button type="submit">Luu thay doi</button>
+            </form>
+        </section>
+    </div>
+
+    <div class="section order-history">
+        <section class="summary-card">
+            <p class="eyebrow">Lich su don hang</p>
+            <div class="summary-line" th:each="order : ${orders}">
+                <div>
+                    <strong th:text="|Don #${order.id}|">Order</strong>
+                    <p class="muted" th:text="${#temporals.format(order.createdAt, 'dd/MM/yyyy HH:mm')}">Date</p>
+                </div>
+                <div class="align-right">
+                    <span class="status-badge" th:classappend="| status-${#strings.toLowerCase(order.status)}|" th:text="${order.status}">PENDING</span>
+                    <strong th:text="|${#numbers.formatDecimal(order.totalAmount, 0, 'COMMA', 0, 'POINT')} VND|">0</strong>
+                    <a th:href="@{/orders/{id}(id=${order.id}, token=${order.accessToken})}">Xem don</a>
+                </div>
+            </div>
+            <p th:if="${#lists.isEmpty(orders)}">Ban chua co don hang nao.</p>
+        </section>
+    </div>
+</main>
+</body>
+</html>
